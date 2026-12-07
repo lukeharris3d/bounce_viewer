@@ -1,0 +1,19 @@
+{
+  "name": "bounce_viewer",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@playcanvas/supersplat-viewer": "^1.44.0",
+    "playcanvas": "^2.24.3"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}
+

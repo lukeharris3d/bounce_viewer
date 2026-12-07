@@ -1,0 +1,18 @@
+# Dependencies & build output
+node_modules/
+dist/
+.vite/
+
+# Local test splats (raw PLY & generated web LOD/SOG/collision assets)
+assets/test/
+public/assets/test/
+*.ply
+*.sog
+*.spz
+*.voxel.json
+*.collision.glb
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+
