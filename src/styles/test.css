@@ -265,3 +265,43 @@ body.measuring #viewer canvas {
   color: #f8fafc;
 }
 
+@media (max-width: 768px) {
+  .measure-controls {
+    top: calc(max(14px, env(safe-area-inset-top)) + 44px);
+    left: 0;
+    right: 0;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 12px;
+    pointer-events: none;
+  }
+
+  .measure-btn,
+  .clip-control {
+    pointer-events: auto;
+  }
+
+  .measure-btn {
+    padding: 7px 10px;
+    font-size: 12px;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .clip-control {
+    position: fixed;
+    bottom: max(18px, env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+  }
+
+  .clip-slider {
+    width: 140px;
+  }
+
+  .measure-hint {
+    bottom: calc(max(18px, env(safe-area-inset-bottom)) + 48px);
+  }
+}
+
