@@ -173,7 +173,7 @@ async function mountViewer({ contentUrl, contentFilename, collisionUrl }) {
     ...(collisionUrl ? { collisionUrl } : {}),
     ui: false,
     noanim: true,
-    budget: isLowQuality ? 1.5 : 16,
+    budget: isLowQuality ? 2.5 : 16,
     hpr: !isLowQuality,
   });
 
@@ -327,7 +327,7 @@ async function mountViewer({ contentUrl, contentFilename, collisionUrl }) {
     viewer.state.animationPaused = true;
     viewer.state.cameraMode = 'orbit';
     if (isLowQuality) {
-      viewer.state.quality = 'performance';
+      viewer.state.quality = 'default';
     } else {
       const maxQuality = viewer.state.qualityAvailable?.at(-1);
       if (maxQuality) {
@@ -335,7 +335,7 @@ async function mountViewer({ contentUrl, contentFilename, collisionUrl }) {
       }
     }
     if (viewer.app.scene?.gsplat) {
-      viewer.app.scene.gsplat.minContribution = isLowQuality ? 1.5 : 0.25;
+      viewer.app.scene.gsplat.minContribution = isLowQuality ? 0.85 : 0.25;
     }
     viewer.app.renderNextFrame = true;
   });
