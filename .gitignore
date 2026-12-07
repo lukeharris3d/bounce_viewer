@@ -3,14 +3,11 @@ node_modules/
 dist/
 .vite/
 
-# Local test splats (raw PLY & generated web LOD/SOG/collision assets)
-assets/test/
-public/assets/test/
+# Local raw assets (excluded from GitHub; public/ assets are tracked)
+/assets/
 *.ply
 *.sog
 *.spz
-*.voxel.json
-*.collision.glb
 
 # OS / Editor
 .DS_Store
