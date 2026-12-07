@@ -66,6 +66,13 @@ const DEFAULT_COLLISION_URL = './assets/test/EssendonFields.collision.glb';
 const SPLAT_POSITION = [0.131, 0.01, -0.207];
 const SPLAT_ROTATION = [-88.69, 59, 1.13];
 
+const urlParams = new URLSearchParams(window.location.search);
+const isMobileDevice =
+  /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) ||
+  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isLowQuality =
+  urlParams.has('low') || urlParams.has('mobile') || (isMobileDevice && !urlParams.has('high'));
+
 const container = document.getElementById('viewer');
 const fallbackOverlay = document.getElementById('fallback-overlay');
 const fallbackMessage = document.getElementById('fallback-message');
@@ -157,14 +164,17 @@ async function mountViewer({ contentUrl, contentFilename, collisionUrl }) {
 
   const viewer = await createViewer({
     container,
-    settings: DEFAULT_SETTINGS,
+    settings: {
+      ...DEFAULT_SETTINGS,
+      highPrecisionRendering: !isLowQuality,
+    },
     contentUrl,
     contentFilename,
     ...(collisionUrl ? { collisionUrl } : {}),
     ui: false,
     noanim: true,
-    budget: 16,
-    hpr: true,
+    budget: isLowQuality ? 1.5 : 16,
+    hpr: !isLowQuality,
   });
 
   activeViewer = viewer;
@@ -265,7 +275,11 @@ async function mountViewer({ contentUrl, contentFilename, collisionUrl }) {
           const canvas = viewer.app.graphicsDevice?.canvas;
           const width = Math.max(1, Math.round(canvas?.clientWidth || window.innerWidth));
           const height = Math.max(1, Math.round(canvas?.clientHeight || window.innerHeight));
-          const result = await viewer.captureFrame({ width, height, supersample: 2 });
+          const result = await viewer.captureFrame({
+            width,
+            height,
+            supersample: isLowQuality ? 1 : 2,
+          });
 
           const img = new Image();
           img.src = result.data.startsWith('data:')
@@ -312,12 +326,16 @@ async function mountViewer({ contentUrl, contentFilename, collisionUrl }) {
 
     viewer.state.animationPaused = true;
     viewer.state.cameraMode = 'orbit';
-    const maxQuality = viewer.state.qualityAvailable?.at(-1);
-    if (maxQuality) {
-      viewer.state.quality = maxQuality;
+    if (isLowQuality) {
+      viewer.state.quality = 'performance';
+    } else {
+      const maxQuality = viewer.state.qualityAvailable?.at(-1);
+      if (maxQuality) {
+        viewer.state.quality = maxQuality;
+      }
     }
     if (viewer.app.scene?.gsplat) {
-      viewer.app.scene.gsplat.minContribution = 0.25;
+      viewer.app.scene.gsplat.minContribution = isLowQuality ? 1.5 : 0.25;
     }
     viewer.app.renderNextFrame = true;
   });
