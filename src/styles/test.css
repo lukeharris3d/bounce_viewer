@@ -185,6 +185,10 @@ body.measuring #viewer canvas {
   transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
 }
 
+.measure-btn[hidden] {
+  display: none;
+}
+
 .measure-btn:hover {
   background: rgba(28, 33, 46, 0.9);
   border-color: rgba(255, 255, 255, 0.28);

@@ -51,7 +51,7 @@ const DEFAULT_SETTINGS = {
       text: '',
       camera: {
         initial: {
-          position: [0.115, 3.0, -0.416],
+          position: [0.116, 3.0, -0.415],
           target: [0.115, 0.113, -0.415],
           fov: 85,
         },
@@ -80,6 +80,7 @@ const measureOverlay = document.getElementById('measure-overlay');
 const measureLabels = document.getElementById('measure-labels');
 const clipSlider = document.getElementById('clip-slider');
 const clipValue = document.getElementById('clip-value');
+const screenshotBtn = document.getElementById('screenshot-btn');
 
 const CLIP_WGSL = /* wgsl */ `
 uniform uClipPlane: vec4f;
@@ -234,7 +235,7 @@ async function mountViewer({ contentUrl, contentFilename, collisionUrl }) {
           viewer.selectAnnotation(0);
           if (cam) {
             cam.projection = PROJECTION_ORTHOGRAPHIC;
-            cam.orthoHeight = 1.35;
+            cam.orthoHeight = 1.05;
           }
         } else {
           if (cam) {
@@ -257,9 +258,53 @@ async function mountViewer({ contentUrl, contentFilename, collisionUrl }) {
       window.addEventListener('keydown', onTopOrthoKey);
       viewer.app.on('update', syncOrthoZoom);
 
+      const onScreenshotClick = async () => {
+        if (screenshotBtn.disabled) return;
+        screenshotBtn.disabled = true;
+        try {
+          const canvas = viewer.app.graphicsDevice?.canvas;
+          const width = Math.max(1, Math.round(canvas?.clientWidth || window.innerWidth));
+          const height = Math.max(1, Math.round(canvas?.clientHeight || window.innerHeight));
+          const result = await viewer.captureFrame({ width, height, supersample: 2 });
+
+          const img = new Image();
+          img.src = result.data.startsWith('data:')
+            ? result.data
+            : `data:image/png;base64,${result.data}`;
+          await new Promise((resolve, reject) => {
+            img.onload = resolve;
+            img.onerror = reject;
+          });
+
+          const out = document.createElement('canvas');
+          out.width = result.width;
+          out.height = result.height;
+          const ctx = out.getContext('2d');
+          ctx.drawImage(img, 0, 0);
+
+          const blob = await new Promise((resolve) => out.toBlob(resolve, 'image/jpeg', 0.92));
+          if (!blob) return;
+
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+          a.href = url;
+          a.download = `bounce-venue-${stamp}.jpg`;
+          a.click();
+          URL.revokeObjectURL(url);
+        } catch (err) {
+          console.error('Screenshot failed:', err);
+        } finally {
+          screenshotBtn.disabled = false;
+        }
+      };
+
+      screenshotBtn.addEventListener('click', onScreenshotClick);
+
       activeClipCleanup = () => {
         clipSlider.removeEventListener('input', applyClipHeight);
         topOrthoToggle.removeEventListener('click', onTopOrthoClick);
+        screenshotBtn.removeEventListener('click', onScreenshotClick);
         window.removeEventListener('keydown', onTopOrthoKey);
         viewer.app.off('update', syncOrthoZoom);
       };

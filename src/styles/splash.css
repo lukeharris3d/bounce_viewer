@@ -1,12 +1,10 @@
 :root {
-  color-scheme: dark;
-  --bg: #080a0f;
-  --surface: rgba(18, 22, 31, 0.82);
-  --border: rgba(255, 255, 255, 0.1);
-  --text: #f3f5f8;
-  --muted: #98a2b3;
+  color-scheme: light;
+  --bg: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
   --accent: #ff6b2b;
-  --accent-hover: #ff7f47;
+  --accent-hover: #ff5510;
 }
 
 *,
@@ -26,53 +24,53 @@ body {
 }
 
 .splash {
+  position: relative;
   min-height: 100dvh;
   display: grid;
   place-items: center;
   padding: 24px;
+  overflow: hidden;
   background:
-    radial-gradient(circle at 20% 20%, rgba(255, 107, 43, 0.14), transparent 45%),
-    radial-gradient(circle at 80% 75%, rgba(56, 189, 248, 0.1), transparent 45%),
-    var(--bg);
+    radial-gradient(circle at 22% 24%, rgba(255, 107, 43, 0.14), transparent 42%),
+    radial-gradient(circle at 78% 72%, rgba(56, 189, 248, 0.16), transparent 45%),
+    radial-gradient(circle at 55% 18%, rgba(167, 139, 250, 0.1), transparent 40%),
+    #ffffff;
 }
 
 .splash-card {
+  position: relative;
   width: 100%;
-  max-width: 520px;
-  padding: 44px 40px;
-  border-radius: 20px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+  max-width: 500px;
+  padding: 48px 42px;
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.44) 100%
+  );
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  box-shadow:
+    0 24px 64px rgba(15, 23, 42, 0.08),
+    0 6px 20px rgba(15, 23, 42, 0.04),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+    inset 0 -1.5px 2px rgba(15, 23, 42, 0.04);
   text-align: center;
 }
 
-.badge {
-  display: inline-block;
-  padding: 6px 12px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 107, 43, 0.35);
-  background: rgba(255, 107, 43, 0.12);
-  color: #ffb08c;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
 h1 {
-  margin: 18px 0 12px;
-  font-size: clamp(2rem, 4vw, 2.75rem);
+  margin: 0 0 12px;
+  font-size: clamp(2rem, 4vw, 2.65rem);
   font-weight: 700;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.035em;
   line-height: 1.1;
+  color: var(--text);
 }
 
 .subtitle {
   margin: 0 auto 32px;
-  max-width: 38ch;
+  max-width: 34ch;
   color: var(--muted);
   font-size: 15px;
   line-height: 1.6;
@@ -87,21 +85,25 @@ h1 {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 14px 26px;
-  border-radius: 12px;
+  padding: 14px 28px;
+  border-radius: 999px;
   background: var(--accent);
   color: #fff;
   font-size: 15px;
   font-weight: 600;
   text-decoration: none;
-  box-shadow: 0 10px 26px rgba(255, 107, 43, 0.28);
+  box-shadow:
+    0 12px 28px rgba(255, 107, 43, 0.28),
+    inset 0 1px 1px rgba(255, 255, 255, 0.35);
   transition: background-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
 }
 
 .launch-btn:hover {
   background: var(--accent-hover);
   transform: translateY(-1px);
-  box-shadow: 0 14px 30px rgba(255, 107, 43, 0.36);
+  box-shadow:
+    0 16px 34px rgba(255, 107, 43, 0.35),
+    inset 0 1px 1px rgba(255, 255, 255, 0.4);
 }
 
 .launch-btn:active {
@@ -109,13 +111,13 @@ h1 {
 }
 
 .launch-btn:focus-visible {
-  outline: 2px solid #fff;
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
 @media (max-width: 480px) {
   .splash-card {
-    padding: 32px 24px;
+    padding: 36px 24px;
+    border-radius: 24px;
   }
 }
-

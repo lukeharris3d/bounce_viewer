@@ -426,7 +426,7 @@ export function createMeasureTool({
   const app = viewer.app;
   let bvh = null;
   let wireframe = null;
-  let wireframeVisible = true;
+  let wireframeVisible = false;
   let loadError = null;
   let active = false;
   let startPoint = null;
@@ -692,7 +692,7 @@ export function createMeasureTool({
     if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
     if (e.key === 'm' || e.key === 'M') {
       setActive(!active);
-    } else if (e.key === 'w' || e.key === 'W') {
+    } else if (e.key === '1') {
       setWireframeVisible(!wireframeVisible);
     } else if (e.key === 'Escape' && active) {
       if (startPoint) {

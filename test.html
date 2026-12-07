@@ -26,7 +26,7 @@
     <div class="measure-controls" aria-label="Measurement controls">
       <div class="clip-control" title="Clip splat above height">
         <span class="clip-label">Height</span>
-        <input id="clip-slider" class="clip-slider" type="range" min="-0.05" max="0.30" step="0.002" value="0.30" aria-label="Clip height" />
+        <input id="clip-slider" class="clip-slider" type="range" min="0.05" max="0.45" step="0.002" value="0.45" aria-label="Clip height" />
         <span id="clip-value" class="clip-value">Off</span>
       </div>
       <button id="top-ortho-toggle" class="measure-btn" type="button" aria-pressed="false" title="Top orthographic floorplan view (T)">
@@ -37,7 +37,7 @@
         </svg>
         <span>Top Ortho</span>
       </button>
-      <button id="wireframe-toggle" class="measure-btn" type="button" aria-pressed="true" title="Toggle collision mesh wireframe (W)">
+      <button id="wireframe-toggle" class="measure-btn" type="button" aria-pressed="false" hidden title="Toggle collision mesh wireframe (1)">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 2 2 7l10 5 10-5-10-5Z" />
           <path d="m2 17 10 5 10-5" />
@@ -57,6 +57,13 @@
       </button>
       <button id="measure-clear" class="measure-btn measure-btn--secondary" type="button" hidden title="Clear all measurements">
         <span>Clear</span>
+      </button>
+      <button id="screenshot-btn" class="measure-btn" type="button" title="Save screenshot as JPG">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+          <circle cx="12" cy="13" r="3" />
+        </svg>
+        <span>Screenshot</span>
       </button>
     </div>
 
