@@ -19,6 +19,7 @@ export default defineConfig({
         sa_Greenacres: resolve(__dirname, 'sa_Greenacres.html'),
         sa_Marleston: resolve(__dirname, 'sa_Marleston.html'),
         nsw_wodonga: resolve(__dirname, 'nsw_wodonga.html'),
+        qld_HendraUrbanXtreme: resolve(__dirname, 'qld_HendraUrbanXtreme.html'),
       },
     },
   },
