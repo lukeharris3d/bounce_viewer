@@ -20,6 +20,7 @@ export default defineConfig({
         sa_Marleston: resolve(__dirname, 'sa_Marleston.html'),
         nsw_wodonga: resolve(__dirname, 'nsw_wodonga.html'),
         qld_HendraUrbanXtreme: resolve(__dirname, 'qld_HendraUrbanXtreme.html'),
+        tas_Hobart: resolve(__dirname, 'tas_Hobart.html'),
       },
     },
   },
